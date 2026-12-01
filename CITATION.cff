@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research note and reproducibility package."
+title: "Pointwise asymptotics and tie corrections for completed record-age ranks"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/completed-record-age-rank-asymptotics"
+abstract: "We prove the pointwise fixed-rank Case III asymptotic left conditional in Szabo and Veto (2016) and determine the next term for two integer tie conventions. For any fixed k, both probabilities have leading term log(n)/(2 sqrt(pi n)), with explicit constants differing by (k-1)log 2 after normalization by the survival probability. A local tie-error bound O_k(l^-6/5) and renewal convolution give a two-term expansion. Earlier k=1 and exchangeability formulas are credited. No global priority or empirical claim."

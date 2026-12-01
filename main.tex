@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Pointwise asymptotics and tie corrections for completed record-age ranks}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For random walks with iid continuous symmetric increments, Szab\'o and Vet\H{o} (2016) identified the transform asymptotics for the rank of the last completed record age (Case III), but retained a convergence assumption in the pointwise statement. We remove it for every fixed rank and give explicit two-term expansions under two integer tie conventions. A local coefficient estimate controls ties before convolving with the final unfinished age. The previously known rank-one formula and exchangeability calculation are credited.
+\end{abstract}
+\section{Setting and main result}
+Assume iid atomless symmetric increments. Record ages are the time intervals between strict upper records of a random walk starting at zero. Let $\tau_1,\tau_2,\ldots$ be the completed ages, excluding the current unfinished age at observation time $n$. Define $P_k^>(n)$ as the probability that exactly $k-1$ completed ages strictly exceed the last completed age. Define $P_k^=(n)$ as the probability that the last completed age equals the $k$th largest completed age, counting multiplicity. Both events fail if there are fewer than $k$ completed ages. These definitions differ with ties: the list $(8,3,3)$ qualifies at $k=3$ only for equality of order statistics, whereas the strict-greater count assigns rank two.
+
+Szab\'o and Vet\H{o} \cite{sv}, Theorem 2, Eq.~(24), predict the pointwise leading term conditionally on convergence, and leave pointwise asymptotics open in their conclusion. Their Eq.~(65) counts exactly $k-1$ strictly greater preceding ages, despite the order-statistic wording. For $k=1$ the rules agree and the two-term formula was reported in \cite{gms}, Eq.~(63).
+Let $q_n=4^{-n}\binom{2n}{n}$, $H_m=\sum_{i=1}^m1/i$, $H_0=0$, $\gamma$ the Euler constant, and $B=\gamma+\log4-\tfrac12\log\pi$.
+\begin{theorem}
+For every fixed integer $k\ge1$, as $n\to\infty$,
+\begin{align*}
+ P_k^>(n)&=q_n[\tfrac12\log n+B-H_{k-1}+O_k(n^{-1/5})],\\
+ P_k^=(n)&=q_n[\tfrac12\log n+B-H_{k-1}+(k-1)\log2+O_k(n^{-1/5})].
+\end{align*}
+In particular both are asymptotic to $\log n/(2\sqrt{\pi n})$.
+\end{theorem}
+\section{The local renewal coefficients}
+By independence at successive record times and the Sparre Andersen formula, the ages are iid with survival $q_j=\Prob(\tau>j)$ and mass $f_j=q_{j-1}-q_j=q_{j-1}/(2j)$ for $j\ge1$. Thus $f_j=O(j^{-3/2})$, $q_j\asymp j^{-1/2}$, $F(z)=\sum_{j\ge1}f_jz^j=1-\sqrt{1-z}$, $U(z)=1/(1-F(z))=(1-z)^{-1/2}$. Let $b_{\ell,k}$ be the probability of a completed age at exactly time $\ell$ satisfying the chosen rank convention among all completed ages at that time. The residual wait after the last renewal yields
+\begin{equation}
+ P_k(n)=\sum_{\ell=1}^n b_{\ell,k}q_{n-\ell}.\label{conv}
+\end{equation}
+
+Introduce independent continuous uniform tie-breaking marks for the ages and denote the unique-rank coefficients by $b_{\ell,k}^*$. Conditional on the number $m$ of completed ages and their total length, exchangeability makes the final position have unique rank $k$ with probability $1/m$ for $m\ge k$. Thus
+\[
+ b^*_{\ell,k}=[z^\ell]\sum_{m\ge k}F(z)^m/m.
+\]
+The sum starting at $m=1$ is $-\log(1-F(z))=-\tfrac12\log(1-z)$, giving coefficient $1/(2\ell)$ exactly (the exchangeability calculation at $k=1$ appears in \cite{god}, Eq.~(2.58)). For fixed $m<k$, at least one age in a composition of $\ell$ is at least $\ell/m$; fixing the other ages determines its length, so the corresponding coefficient is at most $m\sup_{j\ge\ell/m} f_j=O_m(\ell^{-3/2})$. Hence $b^*_{\ell,k}=1/(2\ell)+O_k(\ell^{-3/2})$.
+\section{Uniform-in-time tie control}
+\begin{lemma}
+For either actual rank convention, $b_{\ell,k}=1/(2\ell)+e_{\ell,k}$ with $|e_{\ell,k}|=O_k(\ell^{-6/5})$.
+\end{lemma}
+\begin{proof}
+For the indicator or conditional random-mark probability to differ from the unique-rank rule, the last age $j$ must tie with at least one earlier age and there can be at most $k-1$ strictly larger earlier ages. This follows directly from the interval of admissible tied ranks $h+1,\ldots,h+e+1$ with $h$ larger and $e$ equal earlier ages.
+
+First restrict to $j\ge\ell^{3/5}$. Mark one earlier equal age. Its weight and the last age give $f_j^2$; the arbitrary sequences before and after the marked earlier age have generating function $U^2=(1-z)^{-1}$. The coefficient at any nonnegative degree is one. This overcounts but bounds the local event weight by $\sum_{j\ge\ell^{3/5}}f_j^2=O(\ell^{-6/5})$.
+
+For $j<\ell^{3/5}$, drop the tie requirement. If there are $h\le k-1$ earlier ages greater than $j$, the other ages form $h+1$ strings of ages at most $j$. Put $a=q_j$. The total mass of a short string, including empty, is $1/a$; the total mass of a long age is $a$. If a long age is at least $\ell/(4k)$, specify one such age. Its value is determined by the others and has probability at most $C_k\ell^{-3/2}$. There are at most $k-1$ choices, and the remaining long and short weights sum to $a^{h-1}a^{-(h+1)}=a^{-2}$. Multiplying by $f_j$ and summing over $h$ and $j$ bounds this case by
+\[
+ C_k\ell^{-3/2}\sum_{j<\ell^{3/5}}\frac{f_j}{q_j^2}
+ =O_k(\ell^{-6/5}).
+\]
+If there is no such long age, their total length is less than $\ell/4$; the last age is $o(\ell)$, so for sufficiently large $\ell$ the short strings have total length at least $\ell/2$. There is $\lambda>0$, independent of $j$, such that
+\[
+ \sum_{i\le j} f_i e^{\lambda i/j}\le1-q_j/2.
+\]
+Indeed the increment over the unweighted sum is at most $(e^\lambda-1)j^{-1}\sum_{i\le j}if_i=O((e^\lambda-1)j^{-1/2})$, by convexity of the exponential and the mass bound; choose $\lambda$ small relative to the lower bound on $q_j\sqrt j$. After tilting the short strings by this weight and removing the exponential weight at total short length $\ge\ell/2$, their total contribution with $h$ long ages is at most
+\[
+ C_k f_j q_j^{-1}\exp(-\lambda\ell/(2j)).
+\]
+The sum for $j<\ell^{3/5}$ decays faster than any negative power, since $f_j/q_j=1/(2j-1)$ and $\ell/j>\ell^{2/5}$. Combining the cases with the random-mark coefficient estimate proves the lemma.
+\end{proof}
+\section{Convolution and constant terms}
+Differentiating $(1-z)^{-\alpha}$ at $\alpha=1/2$ gives exactly
+\[
+ \sum_{\ell=1}^n\frac{q_{n-\ell}}{2\ell}
+ =\frac{q_n}{2}(2H_{2n}-H_n)
+ =q_n[\tfrac12\log n+\log2+\gamma/2+O(n^{-1})].
+\]
+By the lemma, the error convolution in \eqref{conv} equals
+$q_n(\sum_{\ell\ge1}e_{\ell,k}+O_k(n^{-1/5}))$. For $\ell\le n/2$, $q_{n-\ell}/q_n=1+O(\ell/n)$ from the exact ratio $q_{j-1}/q_j=2j/(2j-1)$, so the weighted difference is $O_k(n^{-1/5})$. For $\ell>n/2$, the contribution divided by $q_n$ is bounded by $C_kn^{-6/5}\sum_{h\le n}q_h/q_n=O_k(n^{-1/5})$; the infinite error tail has the same order.
+
+The random-mark coefficients have $\sum_{\ell\ge1}(b_{\ell,k}^*-1/(2\ell))=-H_{k-1}$, since each excluded convolution power $F^m$ has total mass one. To compute the difference for the other rules, fix the final age $j$, put $a=q_j$, $b=f_j$, and sum over all preceding age strings (all completed times). The following total weights include the final age:
+\[
+\begin{array}{ll}
+\text{exactly }k-1\text{ larger:}& b/a,\\
+\text{unique rank via marks:}&\log((a+b)/a),\\
+\text{equality with rank }k:& k b/a-(k-1)b/(a+b).
+\end{array}
+\]
+The first follows from $k-1$ long ages with weight $a^{k-1}$, separated by $k$ short-or-equal strings of weight $a^{-k}$. For the second, conditional on the last mark $u$, the probability that an age outranks it is $a+(1-u)b$, and the first formula becomes $b/[a+(1-u)b]$; integrate over $u\in[0,1]$. For the third, sum out all ages shorter than $j$. If $t$ earlier ages are at least $j$, their strictly-greater count is binomial with parameter $v=a/(a+b)$. The event is $t\ge k-1$ and this count is at most $k-1$. Thus its total mass is $b/(a+b)$ times $\sum_{t\ge k-1}\Prob(\operatorname{Bin}(t,v)\le k-1)$. From $t=0$ this sum is the mean waiting time for the $k$th success, $k/v$; the first $k-1$ terms are one, yielding the displayed expression.
+
+Only differences are summed over $j$. Absolute convergence is justified by marking an earlier equal age as before, now summed over all total lengths: with $h\le k-1$ larger ages there are $h+1$ placements of the marked tie among them and $h+2$ short-or-equal strings. Total mass at most $(h+1)b^2/a^2$. Since $\sum_j(f_j/q_j)^2=\sum_j(2j-1)^{-2}<\infty$, all interchanges of differences are valid.
+
+Use $b/a=1/(2j-1)$, $b/(a+b)=1/(2j)$ and $\prod_{j=1}^N(a+b)/a=1/q_N$. Then
+\[
+ \sum_{j=1}^N\left[\frac1{2j-1}-\log\frac{q_{j-1}}{q_j}\right]
+ =H_{2N}-\tfrac12 H_N+\log q_N
+ \to\log2+\gamma/2-\tfrac12\log\pi.
+\]
+The equality-rule minus strict-rule total is $(k-1)\sum_{j\ge1}(1/(2j-1)-1/(2j))=(k-1)\log2$. Add the random-mark correction $-H_{k-1}$ and the convolution constant to obtain both expansions. For $k=1$, $2B=2(\gamma+\log4)-\log\pi$, as already reported in \cite{gms}.
+\section{Independent coefficient checks and scope}
+The supplied program enumerates all 8191 positive compositions of totals 1--13, compares exact rational probabilities for 52 rank/time combinations with a count-based dynamic program, and independently checks unique ranks by convolution powers. At $\ell=3,k=2$ the equality, strict and marked weights are $3/16$, $1/16$, $5/48$. Additionally it computes the rank-two finite-time coefficients by real triangular recurrences and convolutions rather than the FFT used in the initial handoff. With $S_j(z)=\sum_{i\le j}f_i z^i$, the strict-rank generating function is
+$U(z)\sum_j f_jz^j(F-S_j)/(1-S_j)^2$; the difference is $U(z)\sum_j(f_jz^j)^2/[(1-S_j)(1-S_{j-1})]$. The difference formula follows by requiring no larger preceding ages but at least one equal one. Results:
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$&$P_2^>(n)/q_n-\tfrac12\log n$&$(P_2^=(n)-P_2^>(n))/q_n$\\
+\midrule
+64&0.3832961&0.7270844\\
+256&0.3906610&0.7043509\\
+1024&0.3913689&0.6966264\\
+Limit&0.3911451&0.6931472\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculations corroborate the proof and do not establish its uniform estimates. Primary sources were visually checked: \cite{sv} pp.5,13,14; \cite{gms} p.12; \cite{god} p.10. A bounded search did not locate the same all-fixed-rank pointwise proof and tie correction. We do not solve the other cases, expected-age asymptotics or ranks growing with time. A synthetic symmetric water-balance random walk can illustrate the mathematical distinction, but real agricultural drought duration is a different observable with different assumptions.
+
+\paragraph{Attribution and scope.} Jingkun Zhang is the accountable human author. Astra supplied the proof lead and handoff; ChatGPT independently reviewed the derivation, checked the literature and reproduced the calculations, and prepared the manuscript. AI collaborators are not scholarly authors. Original text is CC BY 4.0 and original code MIT, to the extent of rights held. This is an internally checked research note, not externally peer reviewed; worldwide priority is not certified.
+\begin{thebibliography}{9}
+\bibitem{sv} R. Szab\'o and B. Vet\H{o} (2016), Ages of records in random walks, J. Stat. Phys. 165, 1086--1101. \href{https://doi.org/10.1007/s10955-016-1671-0}{doi:10.1007/s10955-016-1671-0}. \href{https://arxiv.org/abs/1510.01152}{arXiv:1510.01152v2}, Theorem 2, Eqs.~(24), (65).
+\bibitem{gms} C. Godr\`eche, S. N. Majumdar and G. Schehr (2014), Universal statistics of longest lasting records of random walks and L\'evy flights. \href{https://arxiv.org/abs/1403.6187}{arXiv:1403.6187v2}, Eq.~(63).
+\bibitem{god} C. Godr\`eche (2017), Longest interval between zeros of the tied-down random walk, the Brownian bridge and related renewal processes, J. Phys. A 50, 195003. \href{https://doi.org/10.1088/1751-8121/aa6a6e}{doi:10.1088/1751-8121/aa6a6e}. \href{https://arxiv.org/abs/1611.01434}{arXiv:1611.01434v2}, Eq.~(2.58).
+\end{thebibliography}
+\end{document}
